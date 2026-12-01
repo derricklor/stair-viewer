@@ -3,7 +3,20 @@ import { OrbitControls, Environment } from '@react-three/drei';
 import { Suspense, useEffect } from 'react';
 import Box from './Box.jsx';
 
-function Scene({ objects = [], autoRotate = false, autoRotateSpeed = 0.5 }) {
+function Scene({ 
+  objects = [], 
+  autoRotate = false, 
+  autoRotateSpeed = 0.5,
+  ambientIntensity = 0.5,
+  directionalIntensity = 1,
+  directionalPosition = [5, 10, 5],
+  directionalColor = 0xffffff,
+  pointIntensity = 0.5,
+  pointPosition = [0, 5, 0],
+  ambientVisible = true,
+  directionalVisible = true,
+  pointVisible = true,
+}) {
   useEffect(() => {
     // Set up Three.js scene with soft downward lighting
     // This is handled by React Three Fiber's Canvas component
@@ -13,16 +26,21 @@ function Scene({ objects = [], autoRotate = false, autoRotateSpeed = 0.5 }) {
     <div className="w-full h-full">
       <Canvas shadows camera={{ position: [5, 5, 5], fov: 75 }}>
         <Suspense fallback={null}>
-          <ambientLight intensity={0.5} />
+          {ambientVisible && <ambientLight intensity={ambientIntensity} />}
           
-          <directionalLight
-            position={[5, 10, 5]}
-            intensity={1}
-            castShadow
-            shadow-mapSize={[1024, 1024]}
-          />
+          {directionalVisible && (
+            <directionalLight
+              position={directionalPosition}
+              color={directionalColor}
+              intensity={directionalIntensity}
+              castShadow
+              shadow-mapSize={[1024, 1024]}
+            />
+          )}
           
-          <pointLight position={[0, 5, 0]} intensity={0.5} />
+          {pointVisible && (
+            <pointLight position={pointPosition} intensity={pointIntensity} />
+          )}
           
           <Environment preset="city" />
           

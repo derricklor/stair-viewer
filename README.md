@@ -9,6 +9,7 @@ A 3D browser application for designing and visualizing staircases. Use the inter
 - Visualize in 3D with orbit controls (mouse drag to rotate, scroll to zoom)
 - Save staircase configurations as templates
 - Load saved templates to start new designs
+- **Lighting controls**: Adjust ambient, directional, and point light intensity, position, and color
 
 ## Quick Start
 
@@ -24,11 +25,14 @@ Open http://localhost:5174 in your browser.
 ```src/
 ├── components/
 │   ├── Box.jsx          # 3D box mesh component
+│   ├── BoxDimensions.jsx # Dimension editing component
 │   ├── Icon.jsx         # Custom SVG icons (replaces lucide-react)
 │   ├── LeftPanel.jsx    # Component picker (box, riser, tread)
 │   ├── LayersPanel.jsx  # Object list with dimension editing
+│   ├── LightingPanel.jsx # Lighting controls (ambient, directional, point)
 │   ├── RightPanel.jsx   # Properties inspector
-│   └── Scene.jsx        # Three.js canvas with orbit controls
+│   ├── Scene.jsx        # Three.js canvas with orbit controls
+│   └── OrbitControlsPanel.jsx # WASD orbit controls
 ├── App.jsx              # Application state and template management
 ├── index.css            # Tailwind + custom styles
 └── main.jsx             # React entry point
@@ -90,6 +94,17 @@ src/
 ├── index.css            # Global styles
 └── main.jsx             # Entry point
 ```
+
+## Project Status
+
+- **Lighting Panel**: ✅ Complete - Ambient, directional, and point light controls with intensity, position, and color adjustments
+- **Component System**: ✅ Complete - Box, riser, and tread components with offset stacking
+- **Layer Management**: ✅ Complete - Object list with visibility, lock, and dimension editing
+- **Template System**: ✅ Complete - Save/load staircase configurations to localStorage
+- **3D Viewport**: ✅ Complete - Orbit controls, WASD navigation, auto-rotation
+- **UI Panels**: ✅ Complete - Left, Layers, Right panels with consistent styling
+
+## Technologies
 
 ## Technologies
 

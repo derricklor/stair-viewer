@@ -4,6 +4,7 @@ import LeftPanel from './components/LeftPanel.jsx';
 import LayersPanel from './components/LayersPanel.jsx';
 import RightPanel from './components/RightPanel.jsx';
 import OrbitControlsPanel from './components/OrbitControlsPanel.jsx';
+import LightingPanel from './components/LightingPanel.jsx';
 
 // Default sizes for different component types
 const DEFAULT_SIZE = {
@@ -45,6 +46,17 @@ function App() {
   const [autoRotate, setAutoRotate] = useState(false);
   const [autoRotateSpeed, setAutoRotateSpeed] = useState(0.5);
   const [savedTemplates, setSavedTemplates] = useState([]);
+
+  // Lighting state
+  const [ambientIntensity, setAmbientIntensity] = useState(0.5);
+  const [directionalIntensity, setDirectionalIntensity] = useState(1);
+  const [directionalPosition, setDirectionalPosition] = useState([5, 10, 5]);
+  const [directionalColor, setDirectionalColor] = useState(0xffffff);
+  const [pointIntensity, setPointIntensity] = useState(0.5);
+  const [pointPosition, setPointPosition] = useState([0, 5, 0]);
+  const [ambientVisible, setAmbientVisible] = useState(true);
+  const [directionalVisible, setDirectionalVisible] = useState(true);
+  const [pointVisible, setPointVisible] = useState(true);
 
   useEffect(() => {
     // Load saved templates from localStorage on startup
@@ -144,6 +156,8 @@ function App() {
     setObjects(newObjects);
   }, [objects, selectedObjectId]);
 
+  // Lighting setters (useState already provides these)
+
   //save template
   const saveTemplate = useCallback(() => {
     //create a single entry in localstorage using array of object templates
@@ -185,6 +199,15 @@ function App() {
           objects={objects} 
           autoRotate={autoRotate} 
           autoRotateSpeed={autoRotateSpeed}
+          ambientIntensity={ambientIntensity}
+          directionalIntensity={directionalIntensity}
+          directionalPosition={directionalPosition}
+          directionalColor={directionalColor}
+          pointIntensity={pointIntensity}
+          pointPosition={pointPosition}
+          ambientVisible={ambientVisible}
+          directionalVisible={directionalVisible}
+          pointVisible={pointVisible}
         />
       </div>
       
@@ -216,6 +239,29 @@ function App() {
         onObjectChange={updateObjectProperty}
       />
       
+      {/* Lighting Panel - bottom right */}
+      <LightingPanel
+        className="absolute bottom-0 right-0 w-72 h-1/4"
+        ambientIntensity={ambientIntensity}
+        directionalIntensity={directionalIntensity}
+        directionalPosition={directionalPosition}
+        directionalColor={directionalColor}
+        pointIntensity={pointIntensity}
+        pointPosition={pointPosition}
+        ambientVisible={ambientVisible}
+        directionalVisible={directionalVisible}
+        pointVisible={pointVisible}
+        setAmbientIntensity={setAmbientIntensity}
+        setDirectionalIntensity={setDirectionalIntensity}
+        setDirectionalPosition={setDirectionalPosition}
+        setDirectionalColor={setDirectionalColor}
+        setPointIntensity={setPointIntensity}
+        setPointPosition={setPointPosition}
+        setAmbientVisible={setAmbientVisible}
+        setDirectionalVisible={setDirectionalVisible}
+        setPointVisible={setPointVisible}
+      />
+
       {/* Orbit Controls Panel - bottom of screen */}
       <OrbitControlsPanel 
         autoRotate={autoRotate}
