@@ -1,30 +1,38 @@
 # Stair Viewer
 
-A 3D browser application for visualizing and designing staircases. Built with React.js, Three.js, and TailwindCSS, this tool provides an interactive environment for architects, builders, and homeowners to explore staircase designs.
+A 3D browser application for designing and visualizing staircases. Use the interactive viewport to build stair components (box, riser, tread), adjust dimensions in real-time, and save templates for reuse.
 
-## Main Ideas
+## What It Does
 
-- **Interactive 3D Visualization**: Real-time 3D rendering using WebGL with orbit controls, allowing users to rotate, zoom, and inspect designs from any angle
-- **Parametric Design**: Intuitive controls for adjusting key parameters (rise, run, treads, risers) while maintaining design integrity
-- **Layer-Based Workflow**: Photoshop-style layer management for organizing and managing design components
-- **Context-Sensitive Editing**: Properties panel that adapts to selected objects for quick adjustments
-- **Real-time Lighting**: Soft downward lighting with shadows for realistic visualization
+- Add stair components: box, riser, tread
+- Adjust width, height, depth of each component
+- Visualize in 3D with orbit controls (mouse drag to rotate, scroll to zoom)
+- Save staircase configurations as templates
+- Load saved templates to start new designs
 
-## Features
+## Quick Start
 
-### Core Features
-- **3D Viewport** with orbit controls (WASD + mouse) and auto-rotation
-- **Real-time lighting and shadows** for realistic appearance
-- **Material library** with pre-built materials (wood, metal, glass)
-- **Measurements panel** showing total rise, run, and stringer length
-- **Templates & presets** for common staircase types (industrial, residential, commercial)
+```bash
+npm install
+npm run dev
+```
 
-### UI/UX Enhancements
-- **Component library** with drag-and-drop/click-to-add functionality
-- **Layer panel** with visibility and lock controls (Photoshop-style)
-- **Properties panel** for editing object attributes (transform, materials, opacity)
-- **Auto-rotate** with adjustable speed slider
-- **High-resolution image snapshots** for sharing
+Open http://localhost:5174 in your browser.
+
+## Files
+
+```src/
+├── components/
+│   ├── Box.jsx          # 3D box mesh component
+│   ├── Icon.jsx         # Custom SVG icons (replaces lucide-react)
+│   ├── LeftPanel.jsx    # Component picker (box, riser, tread)
+│   ├── LayersPanel.jsx  # Object list with dimension editing
+│   ├── RightPanel.jsx   # Properties inspector
+│   └── Scene.jsx        # Three.js canvas with orbit controls
+├── App.jsx              # Application state and template management
+├── index.css            # Tailwind + custom styles
+└── main.jsx             # React entry point
+```
 
 ## How to Run
 
