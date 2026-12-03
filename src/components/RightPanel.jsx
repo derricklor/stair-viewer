@@ -23,6 +23,51 @@ function RightPanel({
     onObjectChange(object.id, 'meshSize', { ...properties.meshSize, [prop]: value });
   };
 
+  // Helper: normalize rotation to object format
+  const normalizeRotation = (rotation) => {
+    if (typeof rotation === 'object' && rotation !== null && 'pitch' in rotation) {
+      return rotation; // Already in object format
+    }
+    // Convert array [x, y, z] to object { pitch, roll, yaw }
+    return {
+      pitch: rotation[0] || 0,
+      roll: rotation[1] || 0,
+      yaw: rotation[2] || 0
+    };
+  };
+
+  // Update rotation axis (pitch, roll, yaw)
+  const updateRotation = (axis, value) => {
+    const currentRotation = properties.transform.rotation || [0, 0, 0];
+    const normalizedRotation = normalizeRotation(currentRotation);
+    updateProperty('transform', {
+      ...properties.transform,
+      rotation: {
+        ...normalizedRotation,
+        [axis]: parseFloat(value)
+      }
+    });
+  };
+
+  // Reset all rotation axes to zero
+  const resetAllRotation = () => {
+    const currentRotation = properties.transform.rotation || [0, 0, 0];
+    const normalizedRotation = normalizeRotation(currentRotation);
+    updateProperty('transform', {
+      ...properties.transform,
+      rotation: {
+        pitch: 0,
+        roll: 0,
+        yaw: 0
+      }
+    });
+  };
+
+  // Legacy handler for backward compatibility
+  const updateObjectProperty = (id, prop, value) => {
+    onObjectChange(id, prop, value);
+  };
+
   return (
     <aside id="right-panel" className="absolute right-0 top-0 h-1/2 bottom-0 w-80 bg-gray-900/90 backdrop-blur-sm border border-gray-700 flex flex-col">
       <div className="p-4 border-b border-gray-700 flex items-center justify-between">
@@ -43,7 +88,7 @@ function RightPanel({
         </div>
       </div>
 
-      {!object ? (
+      {!object || !object.id ? (
         <div className="flex-1 flex items-center justify-center p-8 text-center">
           <div className="text-gray-400">
             <div className="mb-2">
@@ -145,7 +190,7 @@ function RightPanel({
 
             {/* Transform */}
             {properties.type === 'Mesh' && (
-              <div className="space-y-3">
+              <div className="space-y-5">
                 <div className="flex items-center gap-2 text-gray-400">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-50">
                     <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -153,6 +198,8 @@ function RightPanel({
                   </svg>
                   <span className="text-xs font-medium uppercase">Transform</span>
                 </div>
+
+                {/* Position Controls */}
                 <div className="grid grid-cols-3 gap-2">
                   <div>
                     <label className="text-gray-500 text-xs block mb-1">Position X</label>
@@ -193,6 +240,128 @@ function RightPanel({
                       className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
                     />
                   </div>
+                </div>
+
+                {/* Euler Angle Rotation Controls - Pitch, Roll, Yaw */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 text-gray-400">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-50">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M12 1v6m0 6v6M5.6 5.6l4.2 4.2m4.2 4.2l4.2 4.2" />
+                    </svg>
+                    <span className="text-xs font-medium uppercase">Euler Rotation</span>
+                  </div>
+
+                  {/* Pitch Control (X-axis) */}
+                  <div className="space-y-2">
+                    <label className="text-gray-500 text-[10px] block mb-1.5 flex items-center gap-1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                      </svg>
+                      <span>Pitch</span>
+                      <span className="ml-auto text-[#8a8a9a]">(X-axis)</span>
+                    </label>
+                    <input
+                      type="range"
+                      id="pitch-control"
+                      aria-label="Pitch rotation - X axis tilt"
+                      aria-describedby="pitch-value"
+                      min="-180"
+                      max="180"
+                      step="1"
+                      value={properties.transform.rotation.pitch || 0}
+                      onChange={(e) => updateRotation('pitch', parseFloat(e.target.value))}
+                      className="w-full bg-gray-800 rounded-lg accent-[#6366f1]"
+                    />
+                    <div className="flex justify-between items-center">
+                      <span className="text-[#5a5a6a] text-[10px]">-180°</span>
+                      <span id="pitch-value" className="text-[#0f3460] font-mono text-xs">{(properties.transform.rotation.pitch || 0)}°</span>
+                      <span className="text-[#5a5a6a] text-[10px]">180°</span>
+                    </div>
+                  </div>
+
+                  {/* Roll Control (Y-axis) */}
+                  <div className="space-y-2">
+                    <label className="text-gray-500 text-[10px] block mb-1.5 flex items-center gap-1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
+                        <path d="M12 3v18m0 0l-4-4m4 4l4-4" />
+                      </svg>
+                      <span>Roll</span>
+                      <span className="ml-auto text-[#8a8a9a]">(Y-axis)</span>
+                    </label>
+                    <input
+                      type="range"
+                      id="roll-control"
+                      aria-label="Roll rotation - Y axis bank"
+                      aria-describedby="roll-value"
+                      min="-180"
+                      max="180"
+                      step="1"
+                      value={properties.transform.rotation.roll || 0}
+                      onChange={(e) => updateRotation('roll', parseFloat(e.target.value))}
+                      className="w-full bg-gray-800 rounded-lg accent-[#6366f1]"
+                    />
+                    <div className="flex justify-between items-center">
+                      <span className="text-[#5a5a6a] text-[10px]">-180°</span>
+                      <span id="roll-value" className="text-[#0f3460] font-mono text-xs">{(properties.transform.rotation.roll || 0)}°</span>
+                      <span className="text-[#5a5a6a] text-[10px]">180°</span>
+                    </div>
+                  </div>
+
+                  {/* Yaw Control (Z-axis) */}
+                  <div className="space-y-2">
+                    <label className="text-gray-500 text-[10px] block mb-1.5 flex items-center gap-1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
+                        <path d="M12 18c4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8 3.6 8 8 8z" />
+                        <path d="M12 14V8m0 0l-3-3m3 3l3-3" />
+                      </svg>
+                      <span>Yaw</span>
+                      <span className="ml-auto text-[#8a8a9a]">(Z-axis)</span>
+                    </label>
+                    <input
+                      type="range"
+                      id="yaw-control"
+                      aria-label="Yaw rotation - Z axis horizontal rotation"
+                      aria-describedby="yaw-value"
+                      min="-180"
+                      max="180"
+                      step="1"
+                      value={properties.transform.rotation.yaw || 0}
+                      onChange={(e) => updateRotation('yaw', parseFloat(e.target.value))}
+                      className="w-full bg-gray-800 rounded-lg accent-[#6366f1]"
+                    />
+                    <div className="flex justify-between items-center">
+                      <span className="text-[#5a5a6a] text-[10px]">-180°</span>
+                      <span id="yaw-value" className="text-[#0f3460] font-mono text-xs">{(properties.transform.rotation.yaw || 0)}°</span>
+                      <span className="text-[#5a5a6a] text-[10px]">180°</span>
+                    </div>
+                  </div>
+
+                  {/* Reset All Rotation Button */}
+                  <button
+                    onClick={resetAllRotation}
+                    className="w-full text-gray-500 hover:text-[#6366f1] text-xs py-1.5 flex items-center justify-center gap-1.5 transition-colors"
+                    title="Reset all rotation angles to zero"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                    <span>Reset All</span>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M9 18l6-6-6-6" />
+                    </svg>
+                  </button>
+
+                  {/* Gimbal Lock Warning */}
+                  {Math.abs(properties.transform.rotation.pitch || 0) > 85 && (
+                    <div className="text-[#f59e0b] text-[10px] flex items-center gap-1">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                      </svg>
+                      <span>Near gimbal lock - consider resetting pitch</span>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

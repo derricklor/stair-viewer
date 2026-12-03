@@ -39,6 +39,14 @@ const IconCircle = ({size = 14}) => (
   </svg>
 );
 
+const IconInfo = ({size = 14}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M12 16v-4"></path>
+    <path d="M12 8h.01"></path>
+  </svg>
+);
+
 const IconCylinder = ({size = 18}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
@@ -106,6 +114,26 @@ const IconTrash2 = ({size = 14}) => (
   </svg>
 );
 
+const IconSun = ({size = 14}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M18.36 5.64l-1.41 1.41"></path>
+  </svg>
+);
+
+const IconGlobe = ({size = 14}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M2 12h20m-6-6a6 6 0 0 1 6 6m-6 6a6 6 0 0 1-6-6"></path>
+  </svg>
+);
+
+const IconSparkles = ({size = 14}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+  </svg>
+);
+
 const IconMove = ({size = 14}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="5 9 2 12 5 15"></polyline>
@@ -148,6 +176,7 @@ export {
   IconRiser,
   IconTread,
   IconCircle,
+  IconInfo,
   IconCylinder,
   IconRefreshCw,
   IconSettings,
@@ -157,6 +186,9 @@ export {
   IconUnlock,
   IconLayers,
   IconTrash2,
+  IconSun,
+  IconGlobe,
+  IconSparkles,
   IconMove,
   IconBoxAlignLeft,
   IconPalette,
