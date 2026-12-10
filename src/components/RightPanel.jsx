@@ -254,7 +254,7 @@ function RightPanel({
 
                   {/* Pitch Control (X-axis) */}
                   <div className="space-y-2">
-                    <label className="text-gray-500 text-[10px] block mb-1.5 flex items-center gap-1">
+                    <label className="text-gray-500 text-[10px] mb-1.5 flex items-center gap-1">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
                         <path d="M7 17L17 7M17 7H7M17 7V17" />
                       </svg>
@@ -282,7 +282,7 @@ function RightPanel({
 
                   {/* Roll Control (Y-axis) */}
                   <div className="space-y-2">
-                    <label className="text-gray-500 text-[10px] block mb-1.5 flex items-center gap-1">
+                    <label className="text-gray-500 text-[10px] mb-1.5 flex items-center gap-1">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
                         <path d="M12 3v18m0 0l-4-4m4 4l4-4" />
                       </svg>
@@ -310,7 +310,7 @@ function RightPanel({
 
                   {/* Yaw Control (Z-axis) */}
                   <div className="space-y-2">
-                    <label className="text-gray-500 text-[10px] block mb-1.5 flex items-center gap-1">
+                    <label className="text-gray-500 text-[10px] mb-1.5 flex items-center gap-1">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
                         <path d="M12 18c4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8 3.6 8 8 8z" />
                         <path d="M12 14V8m0 0l-3-3m3 3l3-3" />
@@ -353,15 +353,6 @@ function RightPanel({
                     </svg>
                   </button>
 
-                  {/* Gimbal Lock Warning */}
-                  {Math.abs(properties.transform.rotation.pitch || 0) > 85 && (
-                    <div className="text-[#f59e0b] text-[10px] flex items-center gap-1">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
-                      </svg>
-                      <span>Near gimbal lock - consider resetting pitch</span>
-                    </div>
-                  )}
                 </div>
               </div>
             )}

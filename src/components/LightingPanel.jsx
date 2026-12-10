@@ -146,7 +146,9 @@ function LightingPanel({
             <input
               type="color"
               value={directionalColor}
-              onChange={(e) => setDirectionalColor(parseInt(e.target.value, 10))}
+              onChange={(e) => {
+                setDirectionalColor(e.target.value);
+              }}
               className="w-full h-8 rounded cursor-pointer bg-transparent border border-gray-600"
               title="Select light color"
             />
