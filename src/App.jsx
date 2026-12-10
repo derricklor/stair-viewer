@@ -96,7 +96,7 @@ function App() {
   const addObject = useCallback((typeId = 'box') => {
     const newId = objects.length > 0 ? Math.max(...objects.map(o => o.id)) + 1 : 1;
     const size = getDefaultSize(typeId);
-
+    // If no objects exist, place the default object at the origin
     if (objects.length === 0) {
       const newObject = {
         id: newId,
@@ -133,7 +133,8 @@ function App() {
         rotation: { pitch: 0, roll: 0, yaw: 0 },
         scale: [1, 1, 1],
       },
-      material: { color: 0x0f3460 },
+      //use color of last object of same type
+      material: { color: lastOfType?.material.color || 0x0f3460 },
       visible: true,
       locked: false,
     };

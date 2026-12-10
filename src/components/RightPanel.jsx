@@ -249,7 +249,7 @@ function RightPanel({
                       <circle cx="12" cy="12" r="3" />
                       <path d="M12 1v6m0 6v6M5.6 5.6l4.2 4.2m4.2 4.2l4.2 4.2" />
                     </svg>
-                    <span className="text-xs font-medium uppercase">Euler Rotation</span>
+                    <span className="text-xs font-medium uppercase">Rotation</span>
                   </div>
 
                   {/* Pitch Control (X-axis) */}
