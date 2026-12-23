@@ -52,6 +52,7 @@ function Scene({
               rotation={obj.transform.rotation}
               scale={obj.transform.scale}
               color={obj.material.color}
+              texture={obj.material?.texture || 'none'}
               visible={obj.visible}
               locked={obj.locked}
             />

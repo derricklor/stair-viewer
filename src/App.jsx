@@ -36,7 +36,7 @@ function App() {
       type: 'Mesh',
       meshSize: { width: 1, height: 1, depth: 1 },
       transform: { position: [0, 0, 0], rotation: { pitch: 0, roll: 0, yaw: 0 }, scale: [1, 1, 1] },
-      material: { color: 0x0f3460 },
+      material: { color: 0x0f3460, texture: 'none' },
       visible: true,
       locked: false,
     },
@@ -104,7 +104,7 @@ function App() {
         type: 'Mesh',
         meshSize: size,
         transform: { position: [0, 0, 0], rotation: { pitch: 0, roll: 0, yaw: 0 }, scale: [1, 1, 1] },
-        material: { color: 0x0f3460 },
+        material: { color: 0x0f3460, texture: 'none' },
         visible: true,
         locked: false,
       };
@@ -133,8 +133,11 @@ function App() {
         rotation: { pitch: 0, roll: 0, yaw: 0 },
         scale: [1, 1, 1],
       },
-      //use color of last object of same type
-      material: { color: lastOfType?.material.color || 0x0f3460 },
+      //use color and texture of last object of same type
+      material: {
+        color: lastOfType?.material.color || 0x0f3460,
+        texture: lastOfType?.material.texture || 'none',
+      },
       visible: true,
       locked: false,
     };

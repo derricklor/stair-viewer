@@ -1,4 +1,5 @@
 import { IconPalette, IconEyeOff, IconEye, IconSaveTemplate } from './Icon.jsx';
+import { TEXTURE_OPTIONS } from '../utils/textures.js';
 
 function RightPanel({ 
   object,
@@ -364,6 +365,21 @@ function RightPanel({
                 <span className="text-xs font-medium uppercase">Materials</span>
               </div>
               <div className="space-y-3">
+                <div>
+                  <label htmlFor="texture-select" className="text-gray-500 text-xs block mb-1">Texture</label>
+                  <select
+                    id="texture-select"
+                    value={properties.material.texture || 'none'}
+                    onChange={(e) => updateProperty('material', { ...properties.material, texture: e.target.value })}
+                    className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
+                  >
+                    {TEXTURE_OPTIONS.map((option) => (
+                      <option key={option.id} value={option.id}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <label className="text-gray-500 text-xs block mb-1">Color</label>
                   <div className="flex items-center gap-2">
