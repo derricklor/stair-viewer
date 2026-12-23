@@ -113,25 +113,27 @@ function App() {
       return;
     }
 
-    // Get last object of the same type for offset calculation
+    // Get last object of the same type for size, scale, offset, and material
     const lastOfType = getLastOfType(objects, typeId);
+    const newSize = lastOfType?.meshSize ? { ...lastOfType.meshSize } : { ...size };
+    const newScale = lastOfType?.transform?.scale ? [...lastOfType.transform.scale] : [1, 1, 1];
     const newObject = {
       id: newId,
       name: getTypeName(typeId),
       type: 'Mesh',
-      meshSize: size,
+      meshSize: newSize,
       // Offset logic: different for box, riser, and tread
       transform: {
         position: [
           // X position stays at 0 (no offset in width direction)
           0,
-          // Y position: offset by height for box and riser (vertical stacking)
-          (lastOfType?.transform.position[1] || 0) + size.height,
-          // Z position: offset by depth for box and tread (horizontal stacking)
-          (lastOfType?.transform.position[2] || 0) + size.depth,
+          // Y position: offset by effective height (vertical stacking)
+          (lastOfType?.transform.position[1] || 0) + newSize.height * newScale[1],
+          // Z position: offset by effective depth (horizontal stacking)
+          (lastOfType?.transform.position[2] || 0) + newSize.depth * newScale[2],
         ],
         rotation: { pitch: 0, roll: 0, yaw: 0 },
-        scale: [1, 1, 1],
+        scale: newScale,
       },
       //use color and texture of last object of same type
       material: {
