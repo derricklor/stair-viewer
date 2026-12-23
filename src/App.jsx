@@ -147,10 +147,13 @@ function App() {
     setSelectedObjectId(newId);
   }, [objects]);
 
-  // Update object property
+  // Update object property (prevent edits while locked, except unlocking)
   const updateObjectProperty = useCallback((objectId, property, value) => {
     setObjects(prevObjects => prevObjects.map(obj => {
       if (obj.id === objectId) {
+        if (obj.locked && property !== 'locked') {
+          return obj;
+        }
         return { ...obj, [property]: value };
       }
       return obj;
@@ -177,8 +180,11 @@ function App() {
     }));
   }, [objects]);
 
-  // delete object
-    const deleteObject = useCallback((objectId) => {
+  // delete object (prevent deletion while locked)
+  const deleteObject = useCallback((objectId) => {
+    const target = objects.find(obj => obj.id === objectId);
+    if (!target || target.locked) return;
+
     const newObjects = objects.filter(obj => obj.id !== objectId);
     // If deleting the last object, clear selectedObjectId
     if (newObjects.length === 0) {

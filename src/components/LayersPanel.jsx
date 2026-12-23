@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { IconEye, IconEyeOff, IconLock, IconUnlock, IconLayers, IconTrash2, IconPlus, IconSaveTemplate } from './Icon.jsx';
+import { IconEye, IconEyeOff, IconLock, IconUnlock, IconLayers, IconTrash2, IconBox, IconRiser, IconTread, IconSaveTemplate } from './Icon.jsx';
 
 const layerTypes = ['Mesh', 'Light', 'Camera', 'Group'];
 
-function LayersPanel({ 
-  objects = [], 
+function LayersPanel({
+  objects = [],
   selectedObjectId,
   onSelectObject,
   onToggleVisibility,
@@ -13,7 +13,7 @@ function LayersPanel({
   onDeleteObject,
   onSaveTemplate
 }) {
-  
+
 
 
   // If selectedObjectId is null and there are objects, select the first one
@@ -25,7 +25,7 @@ function LayersPanel({
       <div className="p-4 border-b border-gray-700">
         <h2 className="text-white font-semibold text-lg flex items-center justify-between gap-2">
           <span className="flex items-center gap-2">
-            <IconLayers size={18}/>
+            <IconLayers size={18} />
             Layers
           </span>
           <button
@@ -48,18 +48,16 @@ function LayersPanel({
               {objects.map((obj) => (
                 <div
                   key={obj.id}
-                  className={`relative flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition-all ${
-                    effectiveSelectedId === obj.id
+                  className={`relative flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition-all ${effectiveSelectedId === obj.id
                       ? 'bg-blue-600 text-white'
                       : 'bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white'
-                  }`}
+                    }`}
                   onClick={() => onSelectObject(obj.id)}
                 >
                   {/* Visibility Toggle */}
                   <button
-                    className={`p-1 rounded hover:bg-gray-600 transition-all ${
-                      obj.visible ? 'text-white' : 'text-gray-500'
-                    }`}
+                    className={`p-1 rounded hover:bg-gray-600 transition-all ${obj.visible ? 'text-white' : 'text-gray-500'
+                      }`}
                     onClick={(e) => {
                       e.stopPropagation();
                       onToggleVisibility(obj.id);
@@ -70,9 +68,8 @@ function LayersPanel({
 
                   {/* Lock Toggle */}
                   <button
-                    className={`p-1 rounded hover:bg-gray-600 transition-all ${
-                      obj.locked ? 'text-white' : 'text-gray-500'
-                    }`}
+                    className={`p-1 rounded hover:bg-gray-600 transition-all ${obj.locked ? 'text-white' : 'text-gray-500'
+                      }`}
                     onClick={(e) => {
                       e.stopPropagation();
                       onToggleLock(obj.id);
@@ -84,21 +81,24 @@ function LayersPanel({
                   {/* Object Name */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1">
-                      {obj.type === 'Mesh' && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-50">
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <path d="M3 9h18M9 21V9" />
-                      </svg>}
+                      {obj.name === 'Box' && <IconBox size={14} />}
+                      {obj.name === 'Riser' && <IconRiser size={14} />}
+                      {obj.name === 'Tread' && <IconTread size={14} />}
                       <span className="text-sm truncate">{obj.name}</span>
                     </div>
                   </div>
 
                   {/* Delete Button */}
                   <button
-                    className={`p-1 rounded hover:bg-gray-600 transition-all ${
-                      obj.locked ? 'text-gray-500' : 'text-white'
-                    }`}
+                    disabled={obj.locked}
+                    title={obj.locked ? 'Object is locked' : 'Delete object'}
+                    className={`p-1 rounded transition-all ${obj.locked
+                        ? 'text-gray-500 opacity-50 cursor-not-allowed'
+                        : 'text-white hover:bg-gray-600'
+                      }`}
                     onClick={(e) => {
                       e.stopPropagation();
+                      if (obj.locked) return;
                       onDeleteObject(obj.id);
                     }}
                   >
@@ -108,12 +108,12 @@ function LayersPanel({
               ))}
             </div>
 
-            
+
           </>
         )}
       </div>
 
-      
+
     </aside>
   );
 }
