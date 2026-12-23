@@ -1,5 +1,6 @@
 import { IconPalette, IconEyeOff, IconEye, IconSaveTemplate } from './Icon.jsx';
 import { TEXTURE_OPTIONS } from '../utils/textures.js';
+import LeverSlider from './LeverSlider.jsx';
 
 function RightPanel({ 
   object,
@@ -155,36 +156,27 @@ function RightPanel({
                   <span className="text-xs font-medium uppercase">Dimensions</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  <div>
-                    <label className="text-gray-500 text-xs block mb-1">Width</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={properties.meshSize.width}
-                      onChange={(e) => updateMeshSize('width', parseFloat(e.target.value))}
-                      className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-gray-500 text-xs block mb-1">Height</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={properties.meshSize.height}
-                      onChange={(e) => updateMeshSize('height', parseFloat(e.target.value))}
-                      className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-gray-500 text-xs block mb-1">Depth</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={properties.meshSize.depth}
-                      onChange={(e) => updateMeshSize('depth', parseFloat(e.target.value))}
-                      className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
+                  <LeverSlider
+                    label="Width"
+                    value={properties.meshSize.width}
+                    min={0.1}
+                    step={0.1}
+                    onChange={(val) => updateMeshSize('width', val)}
+                  />
+                  <LeverSlider
+                    label="Height"
+                    value={properties.meshSize.height}
+                    min={0.1}
+                    step={0.1}
+                    onChange={(val) => updateMeshSize('height', val)}
+                  />
+                  <LeverSlider
+                    label="Depth"
+                    value={properties.meshSize.depth}
+                    min={0.1}
+                    step={0.1}
+                    onChange={(val) => updateMeshSize('depth', val)}
+                  />
                 </div>
               </div>
             )}
@@ -202,45 +194,33 @@ function RightPanel({
 
                 {/* Position Controls */}
                 <div className="grid grid-cols-3 gap-2">
-                  <div>
-                    <label className="text-gray-500 text-xs block mb-1">Position X</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={properties.transform.position[0]}
-                      onChange={(e) => updateProperty('transform', {
-                        ...properties.transform,
-                        position: [parseFloat(e.target.value), properties.transform.position[1], properties.transform.position[2]]
-                      })}
-                      className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-gray-500 text-xs block mb-1">Position Y</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={properties.transform.position[1]}
-                      onChange={(e) => updateProperty('transform', {
-                        ...properties.transform,
-                        position: [properties.transform.position[0], parseFloat(e.target.value), properties.transform.position[2]]
-                      })}
-                      className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-gray-500 text-xs block mb-1">Position Z</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={properties.transform.position[2]}
-                      onChange={(e) => updateProperty('transform', {
-                        ...properties.transform,
-                        position: [properties.transform.position[0], properties.transform.position[1], parseFloat(e.target.value)]
-                      })}
-                      className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-gray-300 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
+                  <LeverSlider
+                    label="X"
+                    value={properties.transform.position[0]}
+                    step={0.1}
+                    onChange={(val) => updateProperty('transform', {
+                      ...properties.transform,
+                      position: [val, properties.transform.position[1], properties.transform.position[2]]
+                    })}
+                  />
+                  <LeverSlider
+                    label="Y"
+                    value={properties.transform.position[1]}
+                    step={0.1}
+                    onChange={(val) => updateProperty('transform', {
+                      ...properties.transform,
+                      position: [properties.transform.position[0], val, properties.transform.position[2]]
+                    })}
+                  />
+                  <LeverSlider
+                    label="Z"
+                    value={properties.transform.position[2]}
+                    step={0.1}
+                    onChange={(val) => updateProperty('transform', {
+                      ...properties.transform,
+                      position: [properties.transform.position[0], properties.transform.position[1], val]
+                    })}
+                  />
                 </div>
 
                 {/* Euler Angle Rotation Controls - Pitch, Roll, Yaw */}
@@ -253,89 +233,38 @@ function RightPanel({
                     <span className="text-xs font-medium uppercase">Rotation</span>
                   </div>
 
-                  {/* Pitch Control (X-axis) */}
-                  <div className="space-y-2">
-                    <label className="text-gray-500 text-[10px] mb-1.5 flex items-center gap-1">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
-                        <path d="M7 17L17 7M17 7H7M17 7V17" />
-                      </svg>
-                      <span>Pitch</span>
-                      <span className="ml-auto text-[#8a8a9a]">(X-axis)</span>
-                    </label>
-                    <input
-                      type="range"
-                      id="pitch-control"
-                      aria-label="Pitch rotation - X axis tilt"
-                      aria-describedby="pitch-value"
-                      min="-180"
-                      max="180"
-                      step="1"
+                  {/* Pitch, Roll, Yaw Lever Sliders */}
+                  <div className="grid grid-cols-3 gap-2">
+                    <LeverSlider
+                      label="Pitch"
                       value={properties.transform.rotation.pitch || 0}
-                      onChange={(e) => updateRotation('pitch', parseFloat(e.target.value))}
-                      className="w-full bg-gray-800 rounded-lg accent-[#6366f1]"
+                      min={-180}
+                      max={180}
+                      step={2}
+                      decimals={0}
+                      suffix="°"
+                      onChange={(val) => updateRotation('pitch', val)}
                     />
-                    <div className="flex justify-between items-center">
-                      <span className="text-[#5a5a6a] text-[10px]">-180°</span>
-                      <span id="pitch-value" className="text-[#0f3460] font-mono text-xs">{(properties.transform.rotation.pitch || 0)}°</span>
-                      <span className="text-[#5a5a6a] text-[10px]">180°</span>
-                    </div>
-                  </div>
-
-                  {/* Roll Control (Y-axis) */}
-                  <div className="space-y-2">
-                    <label className="text-gray-500 text-[10px] mb-1.5 flex items-center gap-1">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
-                        <path d="M12 3v18m0 0l-4-4m4 4l4-4" />
-                      </svg>
-                      <span>Roll</span>
-                      <span className="ml-auto text-[#8a8a9a]">(Y-axis)</span>
-                    </label>
-                    <input
-                      type="range"
-                      id="roll-control"
-                      aria-label="Roll rotation - Y axis bank"
-                      aria-describedby="roll-value"
-                      min="-180"
-                      max="180"
-                      step="1"
+                    <LeverSlider
+                      label="Roll"
                       value={properties.transform.rotation.roll || 0}
-                      onChange={(e) => updateRotation('roll', parseFloat(e.target.value))}
-                      className="w-full bg-gray-800 rounded-lg accent-[#6366f1]"
+                      min={-180}
+                      max={180}
+                      step={2}
+                      decimals={0}
+                      suffix="°"
+                      onChange={(val) => updateRotation('roll', val)}
                     />
-                    <div className="flex justify-between items-center">
-                      <span className="text-[#5a5a6a] text-[10px]">-180°</span>
-                      <span id="roll-value" className="text-[#0f3460] font-mono text-xs">{(properties.transform.rotation.roll || 0)}°</span>
-                      <span className="text-[#5a5a6a] text-[10px]">180°</span>
-                    </div>
-                  </div>
-
-                  {/* Yaw Control (Z-axis) */}
-                  <div className="space-y-2">
-                    <label className="text-gray-500 text-[10px] mb-1.5 flex items-center gap-1">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#6366f1]">
-                        <path d="M12 18c4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8 3.6 8 8 8z" />
-                        <path d="M12 14V8m0 0l-3-3m3 3l3-3" />
-                      </svg>
-                      <span>Yaw</span>
-                      <span className="ml-auto text-[#8a8a9a]">(Z-axis)</span>
-                    </label>
-                    <input
-                      type="range"
-                      id="yaw-control"
-                      aria-label="Yaw rotation - Z axis horizontal rotation"
-                      aria-describedby="yaw-value"
-                      min="-180"
-                      max="180"
-                      step="1"
+                    <LeverSlider
+                      label="Yaw"
                       value={properties.transform.rotation.yaw || 0}
-                      onChange={(e) => updateRotation('yaw', parseFloat(e.target.value))}
-                      className="w-full bg-gray-800 rounded-lg accent-[#6366f1]"
+                      min={-180}
+                      max={180}
+                      step={2}
+                      decimals={0}
+                      suffix="°"
+                      onChange={(val) => updateRotation('yaw', val)}
                     />
-                    <div className="flex justify-between items-center">
-                      <span className="text-[#5a5a6a] text-[10px]">-180°</span>
-                      <span id="yaw-value" className="text-[#0f3460] font-mono text-xs">{(properties.transform.rotation.yaw || 0)}°</span>
-                      <span className="text-[#5a5a6a] text-[10px]">180°</span>
-                    </div>
                   </div>
 
                   {/* Reset All Rotation Button */}

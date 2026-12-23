@@ -149,13 +149,13 @@ function App() {
 
   // Update object property
   const updateObjectProperty = useCallback((objectId, property, value) => {
-    setObjects(objects.map(obj => {
+    setObjects(prevObjects => prevObjects.map(obj => {
       if (obj.id === objectId) {
         return { ...obj, [property]: value };
       }
       return obj;
     }));
-  }, [objects]);
+  }, []);
 
   // Toggle visibility
   const toggleVisibility = useCallback((objectId) => {
