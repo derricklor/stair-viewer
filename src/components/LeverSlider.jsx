@@ -12,6 +12,8 @@ function LeverSlider({
   suffix = '',
 }) {
   const [lever, setLever] = useState(0);
+  const [isEditing, setIsEditing] = useState(false);
+  const [inputText, setInputText] = useState('');
   const leverRef = useRef(0);
   const valueRef = useRef(value);
   const intervalRef = useRef(null);
@@ -89,13 +91,64 @@ function LeverSlider({
     startLever();
   };
 
-  const displayValue = `${Number.isFinite(Number(value)) ? Number(value).toFixed(decimals) : (0).toFixed(decimals)}${suffix}`;
+  const formattedValue = Number.isFinite(Number(value))
+    ? Number(value).toFixed(decimals)
+    : (0).toFixed(decimals);
+
+  const handleNumberFocus = () => {
+    setIsEditing(true);
+    setInputText(formattedValue);
+  };
+
+  const handleNumberChange = (e) => {
+    const raw = e.target.value;
+    setInputText(raw);
+    const parsed = parseFloat(raw);
+    if (raw !== '' && raw !== '-' && Number.isFinite(parsed)) {
+      const clamped = Math.min(max, Math.max(min, parsed));
+      valueRef.current = clamped;
+      onChange(clamped);
+    }
+  };
+
+  const commitNumber = () => {
+    const parsed = parseFloat(inputText);
+    if (Number.isFinite(parsed)) {
+      const clamped = Math.min(max, Math.max(min, parsed));
+      valueRef.current = clamped;
+      onChange(clamped);
+    }
+    setIsEditing(false);
+  };
+
+  const handleNumberKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.target.blur();
+    } else if (e.key === 'Escape') {
+      setIsEditing(false);
+    }
+  };
 
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-1 min-w-0">
         <label className="text-gray-500 text-[11px] truncate">{label}</label>
-        <span className="text-gray-300 text-[11px] font-mono shrink-0">{displayValue}</span>
+        <div className="flex items-center shrink-0">
+          <input
+            type="text"
+            inputMode="decimal"
+            aria-label={`${label} value`}
+            value={isEditing ? inputText : formattedValue}
+            onFocus={handleNumberFocus}
+            onChange={handleNumberChange}
+            onBlur={commitNumber}
+            onKeyDown={handleNumberKeyDown}
+            className="w-11 bg-gray-800 border border-gray-700 rounded px-1 py-0.5 text-right text-gray-200 text-[11px] font-mono focus:outline-none focus:border-[#6366f1]"
+          />
+          {suffix && (
+            <span className="text-gray-400 text-[11px] font-mono ml-0.5 select-none">{suffix}</span>
+          )}
+        </div>
       </div>
       <div className="relative flex items-center">
         <span
