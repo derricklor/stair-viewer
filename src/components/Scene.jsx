@@ -5,6 +5,8 @@ import Box from './Box.jsx';
 
 function Scene({ 
   objects = [], 
+  selectedObjectId = null,
+  onSelectObject = () => {},
   autoRotate = false, 
   autoRotateSpeed = 0.5,
   ambientIntensity = 0.5,
@@ -24,7 +26,11 @@ function Scene({
 
   return (
     <div className="w-full h-full">
-      <Canvas shadows camera={{ position: [5, 5, 5], fov: 75 }}>
+      <Canvas
+        shadows
+        camera={{ position: [5, 5, 5], fov: 75 }}
+        onPointerMissed={() => onSelectObject(null)}
+      >
         <Suspense fallback={null}>
           {ambientVisible && <ambientLight intensity={ambientIntensity} />}
           
@@ -55,6 +61,8 @@ function Scene({
               texture={obj.material?.texture || 'none'}
               visible={obj.visible}
               locked={obj.locked}
+              selected={obj.id === selectedObjectId}
+              onSelect={() => onSelectObject(obj.id)}
             />
           ))}
           

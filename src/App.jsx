@@ -231,6 +231,8 @@ function App() {
       <div className="w-full h-full absolute inset-0 z-0">
         <Scene 
           objects={objects} 
+          selectedObjectId={selectedObjectId}
+          onSelectObject={setSelectedObjectId}
           autoRotate={autoRotate} 
           autoRotateSpeed={autoRotateSpeed}
           ambientIntensity={ambientIntensity}
