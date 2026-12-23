@@ -172,8 +172,8 @@ function LeverSlider({
         />
       </div>
       <div className="flex justify-between text-[10px] text-gray-600 leading-none select-none">
-        <span>−</span>
-        <span>0</span>
+        <span>-</span>
+        <span>|</span>
         <span>+</span>
       </div>
     </div>
